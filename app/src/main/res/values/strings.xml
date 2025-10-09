@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ExpenseTracker</string>
+    <string name="app_title">Expense Tracker</string>
+
+    <string name="amount_label">Amount</string>
+    <string name="amount_hint">Enter amount</string>
+
+    <string name="usd">USD</string>
+    <string name="khr">KHR</string>
+
+    <string name="category_label">Category</string>
+    <string name="add_category">Add category</string>
+
+    <string name="remark_label">Remark</string>
+    <string name="remark_hint">Add a note</string>
+
+    <string name="add_expense">Add Expense</string>
+
+    <!-- categories array -->
+    <string-array name="categories">
+        <item>Food</item>
+        <item>Entertainment</item>
+        <item>Travel</item>
+        <item>Shopping</item>
+        <item>Other</item>
+    </string-array>
+</resources>

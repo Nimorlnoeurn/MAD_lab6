@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ExpenseTracker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. Uses values/colors.xml -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/textOnPrimary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="android:statusBarColor">@color/primaryVariant</item>
+        <item name="colorOnBackground">@color/textPrimary</item>
+    </style>
+</resources>
