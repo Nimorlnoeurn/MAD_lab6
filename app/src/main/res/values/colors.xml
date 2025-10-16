@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#1E293B</color>
-    <color name="primaryVariant">#111827</color>
-    <color name="background">#F8F9FB</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="textPrimary">#334155</color>
-    <color name="textOnPrimary">#FFFFFF</color>
+    <color name="primaryColor">#4CAF50</color>
+    <color name="secondaryColor">#1976D2</color>
+    <color name="backgroundLight">#F4F6F8</color>
+    <color name="textDark">#222222</color>
+    <color name="cartgray">#FFFFFF</color>
+    <color name="textwhite">#FFFFFF</color>
+    <color name="textgray">#444444</color>
+    <color name="textblack">#333333</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="gray">#757575</color>
+
+
 </resources>
