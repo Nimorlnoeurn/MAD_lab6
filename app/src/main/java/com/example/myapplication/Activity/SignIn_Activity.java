@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.myapplication.R;
 import com.google.firebase.auth.FirebaseAuth;
 
-public class Sign_In extends AppCompatActivity {
+public class SignIn_Activity extends AppCompatActivity {
 
     private FirebaseAuth auth;
 
@@ -68,7 +68,7 @@ public class Sign_In extends AppCompatActivity {
         tvSignUpRedirect.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(Sign_In.this, signup_Activity.class));
+                startActivity(new Intent(SignIn_Activity.this, Signup_Activity.class));
             }
         });
 
@@ -107,12 +107,12 @@ public class Sign_In extends AppCompatActivity {
                     showLoading(false);
                     if (task.isSuccessful()) {
                         // Sign in success
-                        Toast.makeText(Sign_In.this, "Welcome back!", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(Sign_In.this, MainActivity.class));
+                        Toast.makeText(SignIn_Activity.this, "Welcome back!", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(SignIn_Activity.this, MainActivity.class));
                         finish();
                     } else {
                         // Sign in failed
-                        Toast.makeText(Sign_In.this, "Sign in failed: " +
+                        Toast.makeText(SignIn_Activity.this, "Sign in failed: " +
                                         (task.getException() != null ? task.getException().getMessage() : "Unknown error"),
                                 Toast.LENGTH_LONG).show();
                     }
@@ -131,10 +131,10 @@ public class Sign_In extends AppCompatActivity {
                 .addOnCompleteListener(task -> {
                     showLoading(false);
                     if (task.isSuccessful()) {
-                        Toast.makeText(Sign_In.this, "Password reset email sent to " + email,
+                        Toast.makeText(SignIn_Activity.this, "Password reset email sent to " + email,
                                 Toast.LENGTH_LONG).show();
                     } else {
-                        Toast.makeText(Sign_In.this, "Failed to send reset email: " +
+                        Toast.makeText(SignIn_Activity.this, "Failed to send reset email: " +
                                         (task.getException() != null ? task.getException().getMessage() : "Unknown error"),
                                 Toast.LENGTH_LONG).show();
                     }

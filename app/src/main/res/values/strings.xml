@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ExpenseTracker</string>
-    <string name="app_title">Expense Tracker</string>
+
 
     <string name="amount_label">Amount</string>
     <string name="amount_hint">Enter amount</string>

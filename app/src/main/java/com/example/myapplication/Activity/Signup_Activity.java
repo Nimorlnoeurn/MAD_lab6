@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.example.myapplication.Activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -16,7 +16,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import android.util.Log;
 
-public class signup_Activity extends AppCompatActivity {
+public class Signup_Activity extends AppCompatActivity {
     private FirebaseAuth auth;
     private EditText etFullName;
     private EditText etEmailSignUp;
@@ -121,8 +121,8 @@ public class signup_Activity extends AppCompatActivity {
                         FirebaseUser user = auth.getCurrentUser();
                         Log.d("SIGNUP_DEBUG", "createUserWithEmail:success - User ID: " + (user != null ? user.getUid() : "null"));
 
-                        Toast.makeText(signup_Activity.this, "Account created successfully!", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(signup_Activity.this, MainActivity.class));
+                        Toast.makeText(Signup_Activity.this, "Account created successfully!", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(Signup_Activity.this, MainActivity.class));
                         finish();
 
                     } else {
@@ -153,13 +153,13 @@ public class signup_Activity extends AppCompatActivity {
                             Log.e("SIGNUP_ERROR", "Unknown error during signup");
                         }
 
-                        Toast.makeText(signup_Activity.this, errorMessage, Toast.LENGTH_LONG).show();
+                        Toast.makeText(Signup_Activity.this, errorMessage, Toast.LENGTH_LONG).show();
                     }
                 })
                 .addOnFailureListener(this, e -> {
                     showLoading(false);
                     Log.e("SIGNUP_ERROR", "Signup failed with exception: ", e);
-                    Toast.makeText(signup_Activity.this, "Signup failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(Signup_Activity.this, "Signup failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
     }
 
