@@ -1,24 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ExpenseTracker</string>
+    <!-- App -->
+    <string name="app_name">Expense Tracker</string>
+    <string name="app_title">Expense Tracker</string>
 
-
+    <!-- Amount -->
     <string name="amount_label">Amount</string>
     <string name="amount_hint">Enter amount</string>
 
+    <!-- Currency -->
     <string name="usd">USD</string>
     <string name="khr">KHR</string>
 
+    <!-- Category -->
     <string name="category_label">Category</string>
     <string name="add_category">Add category</string>
 
+    <!-- Remark -->
     <string name="remark_label">Remark</string>
     <string name="remark_hint">Add a note</string>
 
+    <!-- Action -->
     <string name="add_expense">Add Expense</string>
-    <string name="add_new_expense" translatable="false">Add New Expense</string>
 
-    <!-- categories array -->
+    <string name="date_label">Date</string>
+    <string name="select_date">Select Date</string>
+     <string name="category_name">Category Name</string>
+    <string name="add">add</string>
+
+    <!-- Categories array -->
     <string-array name="categories">
         <item>Food</item>
         <item>Entertainment</item>

@@ -37,6 +37,8 @@ android {
 }
 
 dependencies {
+
+    // Core AndroidX
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
@@ -46,7 +48,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
 
-    // FIXED: Use direct implementation instead of libs.androidx...
+    // RecyclerView & CardView
     implementation("androidx.recyclerview:recyclerview:1.3.1")
     implementation("androidx.cardview:cardview:1.0.0")
 
@@ -55,7 +57,15 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
 
-    implementation("androidx.cardview:cardview:1.0.0")
-    implementation("com.google.code.gson:gson:2.8.8")
+    // Material
     implementation("com.google.android.material:material:1.9.0")
+
+    // Preferences
+    implementation(libs.preference)
+    implementation("androidx.preference:preference:1.2.1")
+
+    // ✅ Room Database (CORRECT)
+    implementation("androidx.room:room-runtime:2.6.1")
+    annotationProcessor("androidx.room:room-compiler:2.6.1")
+
 }

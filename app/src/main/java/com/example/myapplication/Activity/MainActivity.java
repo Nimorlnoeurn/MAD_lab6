@@ -1,35 +1,32 @@
 package com.example.myapplication.Activity;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import android.widget.Button;
-import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
 import com.example.myapplication.R;
-import com.example.myapplication.adapters.ExpenseAdapter;
-import com.example.myapplication.api.ApiClient;
-import com.example.myapplication.api.ApiConfig;
-import com.example.myapplication.api.ExpenseService;
-import com.example.myapplication.models.ExpenseData;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.example.myapplication.fragments.HomeFragment;
+import com.example.myapplication.fragments.AddFragment;
+import com.example.myapplication.fragments.SettingsFragment;
+import com.example.myapplication.utils.LocaleHelper;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-import java.util.ArrayList;
-import java.util.List;
-import com.google.gson.Gson;
 
 public class MainActivity extends AppCompatActivity {
-    private RecyclerView rvExpenses;
-    private ExpenseAdapter adapter;
-    private List<ExpenseData> expenses = new ArrayList<>();
-    private Button btnLogout;
+
     private FirebaseAuth mAuth;
+    private BottomNavigationView bottomNavigationView;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.applyLocale(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,90 +42,42 @@ public class MainActivity extends AppCompatActivity {
         }
 
         initializeViews();
-        setupRecyclerView();
-        loadExpenses();
+        setupBottomNavigation();
+
+        if (savedInstanceState == null) {
+            loadFragment(new HomeFragment());
+        }
     }
 
     private void initializeViews() {
-        rvExpenses = findViewById(R.id.rvExpenses);
-        btnLogout = findViewById(R.id.btnLogout);
+        bottomNavigationView = findViewById(R.id.bottom_navigation);
+    }
 
-        // Set up logout button
-        btnLogout.setOnClickListener(v -> logoutUser());
+    private void setupBottomNavigation() {
+        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
+            Fragment selectedFragment = null;
+            int itemId = item.getItemId();
 
-        FloatingActionButton fabAdd = findViewById(R.id.Add);
-        fabAdd.setOnClickListener(v -> {
-            Log.d("MainActivity", "FAB clicked - starting AddExpenseActivity");
-            try {
-                Intent intent = new Intent(MainActivity.this, AddExpenseActivity.class);
-                startActivity(intent);
-                Log.d("MainActivity", "Intent started successfully");
-            } catch (Exception e) {
-                Log.e("MainActivity", "Error starting activity: " + e.getMessage());
-                e.printStackTrace();
+            if (itemId == R.id.nav_home) {
+                selectedFragment = new HomeFragment();
+            } else if (itemId == R.id.nav_add) {
+                selectedFragment = new AddFragment();
+            } else if (itemId == R.id.nav_setting) {
+                selectedFragment = new SettingsFragment();
             }
+
+            if (selectedFragment != null) {
+                loadFragment(selectedFragment);
+            }
+
+            return true;
         });
     }
 
-    private void logoutUser() {
-        mAuth.signOut();
-        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
-
-        // Navigate to login activity
-        Intent intent = new Intent(MainActivity.this, SignIn_Activity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
-    }
-
-    private void setupRecyclerView() {
-        adapter = new ExpenseAdapter(expenses, this::onExpenseClicked);
-        rvExpenses.setLayoutManager(new LinearLayoutManager(this));
-        rvExpenses.setAdapter(adapter);
-    }
-
-    private void onExpenseClicked(ExpenseData expense) {
-        // Navigate to ExpenseDetailActivity with expense data
-        Log.d("MainActivity", "Expense clicked: " + expense.getCategory());
-
-        Intent intent = new Intent(MainActivity.this, ExpenseDetailActivity.class);
-
-        // Pass the complete expense object as JSON
-        Gson gson = new Gson();
-        String expenseJson = gson.toJson(expense);
-        intent.putExtra("EXPENSE_DATA", expenseJson);
-
-        startActivity(intent);
-    }
-
-    private void loadExpenses() {
-        ExpenseService service = ApiClient.getExpenseService();
-        Call<List<ExpenseData>> call = service.getExpenses(ApiConfig.DB_NAME);
-
-        call.enqueue(new Callback<List<ExpenseData>>() {
-            @Override
-            public void onResponse(Call<List<ExpenseData>> call, Response<List<ExpenseData>> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    expenses.clear();
-                    expenses.addAll(response.body());
-                    adapter.updateData(expenses);
-                } else {
-                    Toast.makeText(MainActivity.this, "Failed to load expenses: " + response.code(), Toast.LENGTH_SHORT).show();
-                    Log.e("MainActivity", "Response error: " + response.message());
-                }
-            }
-
-            @Override
-            public void onFailure(Call<List<ExpenseData>> call, Throwable t) {
-                Toast.makeText(MainActivity.this, "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
-                Log.e("MainActivity", "API call failed: " + t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        loadExpenses();
+    private void loadFragment(Fragment fragment) {
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction transaction = fragmentManager.beginTransaction();
+        transaction.replace(R.id.fragment_container, fragment);
+        transaction.commit();
     }
 }

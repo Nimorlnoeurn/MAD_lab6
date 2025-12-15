@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add New Expense"
+            android:text="@string/add_expense"
             android:textSize="24sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -32,41 +32,56 @@
                 android:id="@+id/etAmount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Amount"
+                android:hint="@string/amount_label"
                 android:inputType="numberDecimal"
                 android:textSize="16sp" />
-
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Category Spinner -->
+        <!-- Category Label -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Category"
+            android:text="@string/category_label"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp"
             android:textColor="#333" />
 
-        <Spinner
-            android:id="@+id/spinnerCategory"
+        <!-- Category Spinner + Plus Button -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/spinner_background"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp" />
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
 
-        <!-- Date Selection -->
+            <Spinner
+                android:id="@+id/spinnerCategory"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+
+            <ImageButton
+                android:id="@+id/btnAddCategory"
+                android:layout_width="55dp"
+                android:layout_height="match_parent"
+                android:src="@android:drawable/ic_input_add"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Add Category" />
+        </LinearLayout>
+
+        <!-- Date Label -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Date"
+            android:text="@string/date_label"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp"
             android:textColor="#333" />
 
+        <!-- Date Selection Button -->
         <Button
             android:id="@+id/btnDate"
             android:layout_width="match_parent"
@@ -75,7 +90,8 @@
             android:backgroundTint="#4CAF50"
             android:textColor="#FFFFFF"
             android:textAllCaps="false"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:text="@string/select_date" />
 
         <!-- Remark Input -->
         <com.google.android.material.textfield.TextInputLayout
@@ -87,24 +103,24 @@
                 android:id="@+id/etRemark"
                 android:layout_width="match_parent"
                 android:layout_height="120dp"
-                android:hint="Remark (Optional)"
+                android:hint="@string/remark_label"
                 android:inputType="textMultiLine"
                 android:gravity="top"
                 android:textSize="16sp" />
-
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Add Button -->
+        <!-- Add Expense Button -->
         <Button
             android:id="@+id/btnAddExpense"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:text="Add Expense"
+            android:text="@string/add_expense"
             android:textAllCaps="false"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:backgroundTint="@color/primary"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2196F3" />
 
     </LinearLayout>
+
 </ScrollView>

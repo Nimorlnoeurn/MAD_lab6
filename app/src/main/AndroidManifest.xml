@@ -32,6 +32,9 @@
             android:exported="false" />
 
         <!-- Add this new activity -->
+        <activity
+            android:name=".Activity.NewCategoryActivity"
+            android:parentActivityName=".Activity.MainActivity" />
 
         <activity
             android:name=".Activity.ExpenseDetailActivity"
@@ -39,11 +42,7 @@
         <activity
             android:name=".Activity.EditExpenseActivity"
             android:parentActivityName=".Activity.ExpenseDetailActivity" />
-        <activity
-            android:name=".Activity.AddExpenseActivity"
-            android:exported="false"
-            android:label="Add Expense"
-            android:parentActivityName=".Activity.MainActivity" />
+
 
     </application>
 

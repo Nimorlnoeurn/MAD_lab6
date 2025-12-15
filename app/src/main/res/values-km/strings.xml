@@ -1,23 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App -->
     <string name="app_name">អ្នកតាមដានចំណាយ</string>
     <string name="app_title">តាមដានចំណាយ</string>
 
+    <!-- Amount -->
     <string name="amount_label">ចំនួន</string>
     <string name="amount_hint">បញ្ចូលចំនួន</string>
 
+    <!-- Currency -->
     <string name="usd">USD</string>
     <string name="khr">KHR</string>
 
+    <!-- Category -->
     <string name="category_label">ប្រភេទ</string>
     <string name="add_category">បន្ថែមប្រភេទ</string>
 
+    <!-- Remark -->
     <string name="remark_label">កំណត់សម្គាល់</string>
     <string name="remark_hint">បញ្ចូលកំណត់សម្គាល់</string>
 
+    <!-- Action -->
     <string name="add_expense">បន្ថែមចំណាយ</string>
+    <string name="date_label">កាលបរិច្ឆេទ</string>
+    <string name="select_date">ជ្រើសរើសកាលបរិច្ឆេទ</string>
+    <string name="category_name">ឈ្មោះប្រភេទ</string>
+    <string name="add">បន្ថែម</string>
 
-    <!-- categories array -->
+    <!-- Categories array -->
     <string-array name="categories">
         <item>អាហារ</item>
         <item>កម្សាន្ត</item>

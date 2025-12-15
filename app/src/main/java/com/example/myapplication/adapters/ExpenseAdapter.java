@@ -75,7 +75,7 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
             tvAmount.setText(amountText);
 
             if (expense.getCreatedDate() != null) {
-                SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
                 tvDate.setText(sdf.format(expense.getCreatedDate()));
             } else {
                 tvDate.setText("Unknown Date");
